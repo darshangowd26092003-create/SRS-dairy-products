@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRS Dairy Products – Tharabanahalli, Bangalore</title>
+  <style>
+    /* ── Reset & Variables ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #1a4731;
+      --green-mid:   #256b46;
+      --green-light: #34a05a;
+      --green-pale:  #e8f5ee;
+      --gold:        #d4a017;
+      --gold-light:  #f0c842;
+      --cream:       #fdf8f0;
+      --text-dark:   #1a2a1f;
+      --text-mid:    #3d5446;
+      --text-muted:  #7a9484;
+      --white:       #ffffff;
+      --shadow-sm:   0 2px 8px rgba(26,71,49,0.10);
+      --shadow-md:   0 8px 28px rgba(26,71,49,0.16);
+      --shadow-lg:   0 20px 60px rgba(26,71,49,0.22);
+      --radius:      18px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* ── Typography helpers ──────────────────────────────────────────── */
+    .sans { font-family: 'Trebuchet MS', 'Gill Sans', sans-serif; }
+
+    /* ── NAV ─────────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--green-dark);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+    }
+
+    .nav-brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      padding: 14px 0;
+      font-family: 'Trebuchet MS', sans-serif;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 16px 18px;
+      color: #c8e6d4;
+      text-decoration: none;
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s, background 0.2s;
+      border-radius: 4px;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+      background: rgba(255,255,255,0.07);
+    }
+
+    /* ── HERO ─────────────────────────────────────────────────────────── */
+    #home {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(15,40,25,0.72), rgba(15,40,25,0.72)),
+        url('https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=1600&q=80') center/cover no-repeat;
+    }
+
+    /* Decorative diagonal accent */
+    #home::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0; right: 0;
+      height: 80px;
+      background: var(--cream);
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 40px 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--green-dark);
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 30px;
+      margin-bottom: 24px;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+      animation: fadeDown 0.7s 0.1s ease both;
+    }
+
+    .hero-title span { color: var(--gold-light); }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      color: #b8d4c0;
+      margin-bottom: 36px;
+      font-style: italic;
+      animation: fadeDown 0.7s 0.2s ease both;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--green-dark);
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 38px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(212,160,23,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeDown 0.7s 0.3s ease both;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(212,160,23,0.55);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION WRAPPER ────────────────────────────────────────────── */
+    section { padding: 80px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--green-dark);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .section-divider {
+      width: 56px;
+      height: 4px;
+      background: linear-gradient(to right, var(--gold), var(--gold-light));
+      border-radius: 4px;
+      margin-bottom: 48px;
+    }
+
+    /* ── PRODUCTS ───────────────────────────────────────────────────── */
+    #our-milk { background: var(--green-pale); }
+
+    .products-grid {
+      display: flex;
+      gap: 36px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      width: 320px;
+      flex: 0 0 320px;
+      transition: transform 0.32s cubic-bezier(.22,.68,0,1.2), box-shadow 0.3s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-card:hover .card-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    /* Ribbon */
+    .ribbon {
+      position: absolute;
+      top: 18px;
+      right: -8px;
+      background: var(--gold);
+      color: var(--green-dark);
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 14px 4px 10px;
+      border-radius: 3px 0 0 3px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+      z-index: 2;
+    }
+
+    .ribbon::after {
+      content: '';
+      position: absolute;
+      right: -8px;
+      top: 0;
+      border: 12px solid transparent;
+      border-left: 8px solid var(--gold);
+      border-right: 0;
+    }
+
+    .card-img-wrap {
+      height: 220px;
+      overflow: hidden;
+      background: #d4e8db;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+      display: block;
+    }
+
+    /* Fallback gradient if image missing */
+    .card-img-wrap.jersey-bg {
+      background: linear-gradient(135deg, #8fa87a 0%, #c4a96b 100%);
+    }
+
+    .card-img-wrap.hf-bg {
+      background: linear-gradient(135deg, #4a6d82 0%, #8baabb 100%);
+    }
+
+    .card-img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .card-body {
+      padding: 26px 28px 30px;
+    }
+
+    .cow-breed {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 6px;
+    }
+
+    .product-name {
+      font-size: 1.55rem;
+      color: var(--green-dark);
+      font-weight: 900;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .product-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      font-style: italic;
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #e8f0eb;
+      padding-top: 18px;
+    }
+
+    .product-qty {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .product-qty strong {
+      color: var(--text-dark);
+      font-size: 0.95rem;
+    }
+
+    .product-price {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      font-family: 'Trebuchet MS', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .product-price sup {
+      font-size: 1rem;
+      font-weight: 700;
+      vertical-align: super;
+    }
+
+    /* ── ABOUT ──────────────────────────────────────────────────────── */
+    #about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .about-text { flex: 1; min-width: 280px; }
+
+    .about-text p {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+
+    .about-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .about-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    .about-features li::before {
+      content: '✔';
+      width: 28px;
+      height: 28px;
+      background: var(--green-light);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+
+    .about-visual {
+      flex: 0 0 300px;
+      max-width: 300px;
+    }
+
+    .stat-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--green-pale);
+      border-radius: 14px;
+      padding: 24px 18px;
+      text-align: center;
+      border: 1px solid #c8e0d0;
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      font-family: 'Trebuchet MS', sans-serif;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: 'Trebuchet MS', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── CONTACT ────────────────────────────────────────────────────── */
+    #contact {
+      background: var(--green-dark);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(52,160,90,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #contact .section-title { color: var(--white); }
+    #contact .section-label { color: var(--gold-light); }
+    #contact .section-divider { background: linear-gradient(to right, var(--gold), transparent); }
+
+    .contact-grid {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      flex: 1;
+      min-width: 240px;
+      transition: background 0.25s, transform 0.25s;
+      backdrop-filter: blur(4px);
+    }
+
+    .contact-card:hover {
+      background: rgba(255,255,255,0.11);
+      transform: translateY(-4px);
+    }
+
+    .contact-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .contact-card h3 {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .contact-card p {
+      font-size: 1.1rem;
+      color: #d0e8d8;
+      line-height: 1.6;
+    }
+
+    .contact-card a {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 700;
+      font-family: 'Trebuchet MS', sans-serif;
+      transition: color 0.2s;
+    }
+
+    .contact-card a:hover { color: var(--white); }
+
+    /* ── FOOTER ─────────────────────────────────────────────────────── */
+    footer {
+      background: #0e2c1c;
+      color: #7aa882;
+      text-align: center;
+      padding: 28px 24px;
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.82rem;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────────────── */
+    @media (max-width: 700px) {
+      .nav-brand { font-size: 0.9rem; }
+      .nav-links a { padding: 14px 10px; font-size: 0.78rem; }
+      .product-card { width: 100%; flex: 1 1 100%; }
+      .about-visual { flex: 1 1 100%; max-width: 100%; }
+      .stat-cards { grid-template-columns: 1fr 1fr; }
+      .about-grid { gap: 32px; }
+      section { padding: 56px 18px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-inner { flex-direction: column; padding: 0; }
+      .nav-links { width: 100%; justify-content: space-around; }
+      .nav-brand { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ────────────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-brand">🥛 SRS Dairy</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#our-milk">Our Milk</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────────────────────── -->
+  <section id="home">
+    <div class="hero-content">
+      <div class="hero-badge">Farm Fresh &bull; Pure &bull; Natural</div>
+      <h1 class="hero-title">SRS <span>Dairy</span><br>Products</h1>
+      <p class="hero-tagline">Bringing the goodness of nature's finest milk<br>straight from Tharabanahalli to your doorstep</p>
+      <a href="#our-milk" class="hero-cta">Explore Our Milk</a>
+    </div>
+  </section>
+
+  <!-- ── PRODUCTS ──────────────────────────────────────────────────── -->
+  <section id="our-milk">
+    <div class="container">
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Our Milk Products</h2>
+      <div class="section-divider"></div>
+
+      <div class="products-grid">
+
+        <!-- Card 1: Fully Toned Milk (Jersey Cow) -->
+        <article class="product-card">
+          <div class="ribbon">BESTSELLER</div>
+          <div class="card-img-wrap jersey-bg">
+            <img
+              src="images/jersey.jpg"
+              alt="Jersey Cow – Source of Fully Toned Milk"
+              onerror="this.parentElement.innerHTML='<div class=\'card-img-fallback\'>🐄<br><small style=\'font-size:0.85rem;color:#3d5446;font-family:Trebuchet MS,sans-serif;margin-top:6px;display:block;\'>Jersey Cow</small></div>'"
+            />
+          </div>
+          <div class="card-body">
+            <p class="cow-breed">Jersey Cow Milk</p>
+            <h3 class="product-name">Fully Toned Milk</h3>
+            <p class="product-desc">Rich, creamy, and naturally wholesome — ideal for the whole family.</p>
+            <div class="product-meta">
+              <div class="product-qty">
+                Quantity<br>
+                <strong>1 Litre</strong>
+              </div>
+              <div class="product-price"><sup>₹</sup>60</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Low Fat Milk (HF Cow) -->
+        <article class="product-card">
+          <div class="ribbon" style="background:#34a05a;color:#fff;">LOW FAT</div>
+          <div class="card-img-wrap hf-bg">
+            <img
+              src="images/hf.jpg"
+              alt="Holstein Friesian Cow – Source of Low Fat Milk"
+              onerror="this.parentElement.innerHTML='<div class=\'card-img-fallback\'>🐄<br><small style=\'font-size:0.85rem;color:#2a4a5e;font-family:Trebuchet MS,sans-serif;margin-top:6px;display:block;\'>HF Cow</small></div>'"
+            />
+          </div>
+          <div class="card-body">
+            <p class="cow-breed">Holstein Friesian Cow</p>
+            <h3 class="product-name">Low Fat Milk</h3>
+            <p class="product-desc">Light, nutritious, and health-forward — perfect for the health-conscious.</p>
+            <div class="product-meta">
+              <div class="product-qty">
+                Quantity<br>
+                <strong>1 Litre</strong>
+              </div>
+              <div class="product-price"><sup>₹</sup>50</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ─────────────────────────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-text">
+          <p class="section-label">Our Story</p>
+          <h2 class="section-title">Pure Milk, Honest Roots</h2>
+          <div class="section-divider"></div>
+          <p>
+            SRS Dairy Products is a family-owned dairy business nestled in Tharabanahalli, Bangalore. We have built our reputation on one simple promise — delivering the freshest, purest milk to your doorstep every single day.
+          </p>
+          <p>
+            Our cows are lovingly cared for in natural, stress-free surroundings. We collect milk fresh each morning and deliver it to your home with no additives, no preservatives, and no compromises.
+          </p>
+          <ul class="about-features">
+            <li>Fresh collection every morning</li>
+            <li>No artificial additives or preservatives</li>
+            <li>Ethically raised, free-range cows</li>
+            <li>Hygienic handling and cold-chain delivery</li>
+            <li>Direct from farm to your family</li>
+          </ul>
+        </div>
+
+        <div class="about-visual">
+          <div class="stat-cards">
+            <div class="stat-card">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Pure Milk</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">0</div>
+              <div class="stat-label">Additives</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">2</div>
+              <div class="stat-label">Premium Breeds</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">365</div>
+              <div class="stat-label">Days a Year</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────────────────────────────────── -->
+  <section id="contact">
+    <div class="container" style="position:relative;z-index:1;">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Contact Us</h2>
+      <div class="section-divider"></div>
+
+      <div class="contact-grid">
+
+        <div class="contact-card">
+          <span class="contact-icon">📞</span>
+          <h3>Call Us</h3>
+          <p>We're happy to take your orders and queries directly.</p>
+          <br>
+          <a href="tel:+918088594054">+91 80885 94054</a>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon">📍</span>
+          <h3>Our Location</h3>
+          <p>
+            SRS Dairy Products<br>
+            Tharabanahalli,<br>
+            Bangalore, Karnataka<br>
+            India
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon">🕖</span>
+          <h3>Delivery Hours</h3>
+          <p>
+            Morning Delivery<br>
+            <strong style="color:var(--gold-light);font-size:1.1rem;">5:00 AM – 9:00 AM</strong><br><br>
+            Available 7 days a week, 365 days a year.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+  <footer>
+    <p>&copy; <span>2025 SRS Dairy Products</span>. All rights reserved. &nbsp;|&nbsp; Tharabanahalli, Bangalore &nbsp;|&nbsp; Made with <span>♥</span> for pure milk lovers.</p>
+  </footer>
+
+</body>
+</html>
